@@ -267,6 +267,10 @@ html.epilfast-christmas {
   .epilfast-christmas .christmas-santa--right { right: -48px; }
 }
 
+@media (max-width: 1248px) {
+  .epilfast-christmas .christmas-santa { display: none; }
+}
+
 @media (max-width: 720px) {
   html.epilfast-christmas {
     --christmas-banner-height: 109px;
@@ -302,19 +306,6 @@ html.epilfast-christmas {
     display: none;
   }
 
-  .epilfast-christmas .christmas-santa {
-    width: 76px;
-    opacity: .7;
-  }
-
-  .epilfast-christmas .christmas-santa--left {
-    left: -24px;
-    top: 68%;
-  }
-
-  .epilfast-christmas .christmas-santa--right {
-    display: none;
-  }
 }
 
 @media (max-width: 420px) {

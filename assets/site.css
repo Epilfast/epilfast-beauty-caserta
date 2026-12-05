@@ -1,13 +1,13 @@
 :root {
-  --petrol: #427070;
-  --petrol-dark: #244f50;
+  --petrol: #355e59;
+  --petrol-dark: #214841;
   --sage: #73998b;
   --sage-soft: #dfeae5;
-  --mist: #f4f7f5;
-  --paper: #ffffff;
-  --ink: #1b1b1b;
-  --muted: #5f6b68;
-  --line: #d6e0dc;
+  --mist: #f8f3e8;
+  --paper: #fffdf8;
+  --ink: #20372f;
+  --muted: #46564d;
+  --line: #dedccf;
   --focus: #9b6b12;
   --shadow: 0 18px 50px rgba(36, 79, 80, .12);
   --radius: 1.4rem;
@@ -28,6 +28,53 @@ button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 
+.beauty-home { --beauty-cream: #fcf7ed; --beauty-sand: #f1e4d4; --beauty-ink: #203b33; }
+.beauty-hero { position: relative; overflow: hidden; background: linear-gradient(110deg, #fcf8f0, #f3e8da); }
+.beauty-hero__grid { display: grid; grid-template-columns: 1fr 1.03fr; align-items: center; gap: clamp(1.75rem, 5vw, 5rem); padding-block: clamp(3rem, 6vw, 6.25rem); }
+.beauty-hero__copy { position: relative; z-index: 1; }
+.beauty-hero__copy h1 { max-width: 13ch; color: var(--beauty-ink); font-family: Georgia, serif; font-size: clamp(2.85rem, 6.3vw, 6rem); font-weight: 400; line-height: .96; letter-spacing: -.06em; }
+.beauty-hero__copy em { display: block; color: #426554; font-weight: 400; }
+.beauty-home .lead { color: #40564c; }
+.beauty-hero__address { margin: 1.65rem 0 0; color: #506254; font-size: .88rem; font-weight: 750; }
+.beauty-hero__art { position: relative; isolation: isolate; margin: .4rem .8rem 0 0; }
+.beauty-hero__art::before { content: ""; position: absolute; z-index: -1; inset: -.65rem -.75rem .85rem .75rem; border: 1px solid #67816e; border-radius: 48% 48% 1.5rem 1.5rem; }
+.beauty-hero__art .beauty-hero__photo { width: 100%; aspect-ratio: 1.15; object-fit: cover; object-position: center 61%; background: #d7beaa; border-radius: 48% 48% 1.35rem 1.35rem; box-shadow: 0 1.2rem 2.6rem #57423026; }
+.beauty-hero__still-life { position: absolute; z-index: 1; bottom: -1.15rem; left: clamp(-2.2rem, -2.5vw, -1rem); width: clamp(6.6rem, 19vw, 11rem); aspect-ratio: 1; object-fit: cover; border: .4rem solid #fdf7ec; border-radius: 50%; box-shadow: 0 .45rem 1.4rem #47362433; }
+.beauty-home .section { padding-block: clamp(3rem, 6vw, 6rem); }
+.beauty-home h2 { color: var(--beauty-ink); font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
+.beauty-treatments { position: relative; scroll-margin-top: 6rem; background: var(--beauty-cream); }
+.beauty-legacy-anchor { position: absolute; top: 0; scroll-margin-top: 6rem; }
+.beauty-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.55rem); }
+.section .beauty-grid .beauty-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid #dedacc; border-radius: 1.15rem; background: #fffdf8; color: var(--beauty-ink); text-decoration: none; box-shadow: 0 .45rem 1.3rem #5048380c; transition: box-shadow .18s, transform .18s; }
+.beauty-card:hover { transform: translateY(-4px); box-shadow: 0 .85rem 2rem #4c483020; }
+.beauty-card__art { display: block; min-height: 9rem; aspect-ratio: 1.42; background-color: #dec7af; }
+.beauty-card__art--face { background: #e7d4be url("epilfast-viso-hero.webp") 50% 66% / cover no-repeat; }
+.beauty-card__art--body { background: #e4d4bd url("epilfast-atelier.webp") 90% 82% / 175% auto no-repeat; }
+.beauty-card__art--laser { background: #d4dfd1 url("hero-current.jpg") 25% 77% / 395% auto no-repeat; }
+.beauty-card__art--wellness { background: #e6d4bf url("epilfast-atelier.webp") 4% 91% / 170% auto no-repeat; }
+.beauty-card__copy { display: grid; align-content: start; gap: .45rem; padding: 1.2rem; }
+.beauty-card__copy strong { font-family: Georgia, serif; font-size: clamp(1.22rem, 2vw, 1.7rem); font-weight: 600; line-height: 1.14; }
+.beauty-card__copy span { color: #46584d; font-size: .94rem; }
+.beauty-center { background: #e6ebdf; }
+.beauty-center img { width: 100%; border-radius: 1.35rem; box-shadow: 0 1.25rem 3rem #30403120; }
+.beauty-booking { padding-block: clamp(2.7rem, 5vw, 4.7rem); background: #254c43; color: #fffaf0; }
+.beauty-booking__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
+.beauty-booking h2 { margin-bottom: .6rem; color: inherit; }
+.beauty-booking p, .beauty-booking .btn-row { margin: 0; }
+@media (max-width: 900px) { .beauty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .beauty-hero__grid { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2.2rem 3rem; }
+  .beauty-hero__copy h1 { font-size: clamp(2.75rem, 11vw, 4.55rem); }
+  .beauty-hero__art { max-width: 32rem; margin-inline: auto; width: calc(100% - .8rem); }
+  .beauty-hero__still-life { left: -.35rem; }
+  .beauty-treatments .section-head, .beauty-booking__inner { align-items: flex-start; flex-direction: column; }
+  .beauty-booking { padding-right: 4.65rem; }
+}
+@media (max-width: 405px) {
+  .beauty-grid { grid-template-columns: 1fr; }
+  .beauty-card__art { aspect-ratio: 1.9; }
+}
+
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 1000; padding: .7rem 1rem; background: var(--ink); color: #fff; border-radius: .5rem; }
 .skip-link:focus { top: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -45,6 +92,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
 p { margin: 0 0 1rem; }
 .lead { max-width: 48rem; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.32rem); }
 .section--dark .lead { color: #d8e6e0; }
+.page-hero h1, .section-head h2, .offers-section h2 { font-family: Georgia, serif; font-weight: 400; }
+.page-hero h1 { color: var(--ink); }
 .muted { color: var(--muted); }
 .kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .note { padding: 1rem 1.2rem; border-left: 4px solid var(--sage); background: var(--mist); color: var(--muted); }
@@ -58,7 +107,7 @@ p { margin: 0 0 1rem; }
 .topline { background: var(--petrol-dark); color: #fff; font-size: .82rem; }
 .topline__inner { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; }
 .topline a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; }
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); }
 .nav { width: var(--container); min-height: 78px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; min-width: 180px; min-height: 44px; align-items: center; text-decoration: none; }
 .brand img { width: 190px; max-height: 62px; object-fit: contain; object-position: left center; }
@@ -127,6 +176,7 @@ p { margin: 0 0 1rem; }
 .cta-band { position: relative; overflow: hidden; padding: clamp(3rem, 6vw, 6rem); border-radius: 2rem; background: var(--petrol); color: #fff; }
 .cta-band::after { content: ""; position: absolute; right: -10%; top: -80%; width: 55%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; box-shadow: 0 0 0 60px rgba(255,255,255,.04), 0 0 0 120px rgba(255,255,255,.03); }
 .cta-band > * { position: relative; z-index: 1; }
+.cta-band .eyebrow { color: #e9f4ed; }
 
 .page-hero { padding: clamp(3.5rem, 7vw, 7rem) 0 3.5rem; background: var(--mist); border-bottom: 1px solid var(--line); }
 .page-hero h1 { max-width: 13ch; }
@@ -208,6 +258,13 @@ p { margin: 0 0 1rem; }
 .whatsapp-signature__copy { display: grid; line-height: 1.05; }
 .whatsapp-signature__copy small { margin-bottom: 5px; color: var(--sage-soft); font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .whatsapp-signature__copy strong { font-size: .78rem; letter-spacing: .04em; }
+
+@media (max-width: 760px) {
+  .topline { display: none; }
+  .whatsapp-signature { width: 56px; min-width: 56px; min-height: 56px; padding: 6px; }
+  .whatsapp-signature__monogram { width: 44px; }
+  .whatsapp-signature__copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 .consent-banner { position: fixed; z-index: 180; inset: auto 0 0; max-height: min(88vh, 720px); overflow-y: auto; padding: 1rem; background: rgba(22,47,48,.98); color: #fff; box-shadow: 0 -18px 60px rgba(16,35,35,.26); }
 .consent-banner[hidden], .consent-preferences[hidden] { display: none !important; }
@@ -291,9 +348,6 @@ p { margin: 0 0 1rem; }
   .consent-banner__content, .consent-preferences { grid-template-columns: 1fr; }
   .consent-banner__actions { justify-content: stretch; }
   .consent-banner__actions .btn { flex: 1 1 100px; }
-  .whatsapp-signature { width: 56px; min-width: 56px; min-height: 56px; padding: 6px; }
-  .whatsapp-signature__monogram { width: 44px; }
-  .whatsapp-signature__copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

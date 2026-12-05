@@ -20,10 +20,9 @@ if (!services.some(service => service.name === "Epilazione laser Total Body")) {
 
 const bookingScript = await readFile(join(root, "assets", "site.js"), "utf8");
 for (const expected of [
-  'bookingAddUrl: "https://www.bewelly.it/store_ajax.php"',
-  'action: "add_service"',
-  'trigger.textContent = "Apro Bewelly…"',
-  "window.setTimeout(openCart, 2600)",
+  'bookingUrl: "https://www.bewelly.it/epilfast-beauty-caserta-4290#services-panel"',
+  'href="${BUSINESS.bookingUrl}"',
+  'Prenota su Bewelly',
 ]) {
   if (!bookingScript.includes(expected)) throw new Error(`Flusso Bewelly incompleto: manca ${expected}`);
 }
@@ -32,7 +31,7 @@ const pages = ["index.html", "chi-siamo.html", "contatti.html", "listino.html", 
 for (const page of pages) {
   const html = await readFile(join(root, page), "utf8");
   const servicesIndex = html.indexOf("assets/services.js?v=20261124-6");
-  const siteIndex = html.indexOf("assets/site.js?v=20261125-8");
+  const siteIndex = html.indexOf("assets/site.js?v=20261205-1");
   if (servicesIndex < 0 || siteIndex < 0 || servicesIndex > siteIndex) {
     throw new Error(`${page}: catalogo mancante o caricato dopo site.js`);
   }
@@ -42,13 +41,14 @@ const laserPrices = /<ul class="offers-pricelist" aria-label="Combinazioni laser
 const [homepage, promoPage] = await Promise.all(
   ["index.html", "promo.html"].map(page => readFile(join(root, page), "utf8")),
 );
-const homepagePrices = homepage.match(laserPrices)?.[1].replaceAll("\r\n", "\n").trim();
 const promoPrices = promoPage.match(laserPrices)?.[1].replaceAll("\r\n", "\n").trim();
-if (!homepagePrices || homepagePrices !== promoPrices) {
-  throw new Error("I listini laser in homepage e sulla pagina promozioni devono coincidere");
+if (!promoPrices || laserPrices.test(homepage)) {
+  throw new Error("Il listino promozionale appartiene alla pagina promo, fuori dalla homepage");
 }
-if (!homepage.includes('<a class="btn" href="#prezzi-laser">') || !homepage.includes('id="prezzi-laser"')) {
-  throw new Error("Il collegamento al listino laser in homepage è incompleto");
+for (const category of ["Viso", "Corpo", "Depilazione", "Massaggio"]) {
+  if (!homepage.includes(`href="listino.html?categoria=${category}"`) || !services.some(service => service.category === category)) {
+    throw new Error(`La scheda ${category} deve aprire una categoria esistente`);
+  }
 }
 
 console.log(`QA statico superato: ${services.length} servizi, ${ids.size} ID univoci, ${pages.length} pagine versionate`);

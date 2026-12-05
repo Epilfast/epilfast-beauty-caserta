@@ -1,5 +1,5 @@
 /* Catalogo pubblico Bewelly Epilfast, sincronizzato da https://www.bewelly.it/4290/.
- * Totale: 116. Generato: 2026-11-24T19:44:18.126Z.
+ * Totale: 116. Generato: 2026-12-05T11:19:40.269Z.
  */
 globalThis.EPILFAST_SERVICES = Object.freeze([
   {
