@@ -8,9 +8,10 @@ const BUSINESS = {
 };
 
 const SERVICES = globalThis.EPILFAST_SERVICES || [];
+const PACKAGES = globalThis.EPILFAST_PACKAGES || [];
 
 const navItems = [
-  ["index.html","Home"],["chi-siamo.html","Chi siamo"],["listino.html","Listino"],["promo.html","Offerte"],["contatti.html","Contatti"],["legal.html","Privacy"]
+  ["index.html","Home"],["chi-siamo.html","Chi siamo"],["listino.html","Listino"],["/offerte/","Offerte"],["contatti.html","Contatti"],["legal.html","Privacy"]
 ];
 
 const CONSENT_KEY = "epilfast_consent_v1";
@@ -36,29 +37,30 @@ function visibleFocusable(container) {
 function currentPage() {
   const page = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
   if (page === "listino-epilazione-laser") return "listino.html";
+  if (page === "promo" || page === "offerte") return "/offerte/";
   if (["privacy", "privacy-policy", "cookie-policy"].includes(page)) return "legal.html";
   return `${page}.html`;
 }
 
 function headerTemplate() {
   const current = currentPage();
-  const links = navItems.map(([href,label]) => `<a href="${href}" ${current === href ? 'aria-current="page"' : ""}>${label}</a>`).join("");
+  const links = navItems.map(([href,label]) => `<a href="${href.startsWith("/") ? href : "/" + href}" ${current === href ? 'aria-current="page"' : ""}>${label}</a>`).join("");
   return `<a class="skip-link" href="#main">Vai al contenuto</a>
     <div class="topline"><div class="container topline__inner"><span>Centro di estetica avanzata · Caserta</span><a href="tel:+${BUSINESS.phone}">${BUSINESS.phoneDisplay}</a></div></div>
     <div class="site-header"><nav class="nav" aria-label="Navigazione principale">
-      <a class="brand" href="index.html" aria-label="Epilfast Beauty, home"><img src="assets/epilfast-logo.webp" width="190" height="74" alt="Epilfast Beauty Caserta"></a>
+      <a class="brand" href="/" aria-label="Epilfast Beauty, home"><img src="/assets/epilfast-logo.webp" width="190" height="74" alt="Epilfast Beauty Caserta"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Apri il menu">Menu</button>
-      <div class="nav__links" id="nav-links">${links}<a class="btn btn--small" href="listino.html">Scegli e prenota</a></div>
+      <div class="nav__links" id="nav-links">${links}<a class="btn btn--small" href="/listino.html">Scegli e prenota</a></div>
     </nav></div>`;
 }
 
 function footerTemplate() {
   return `<footer class="site-footer"><div class="container">
     <div class="footer-grid">
-      <div class="footer-intro"><img class="footer-brand" src="assets/epilfast-logo.webp" width="230" height="90" alt="Epilfast Beauty Caserta"><p>Centro di estetica avanzata a Caserta.</p></div>
-      <div><h3>Il centro</h3><div class="footer-links"><a href="chi-siamo.html">Chi siamo</a><a href="listino.html">Listino e prenotazioni</a><a href="promo.html">Offerte</a><a href="contatti.html">Contatti</a></div></div>
+      <div class="footer-intro"><img class="footer-brand" src="/assets/epilfast-logo.webp" width="230" height="90" alt="Epilfast Beauty Caserta"><p>Centro di estetica avanzata a Caserta.</p></div>
+      <div><h3>Il centro</h3><div class="footer-links"><a href="/chi-siamo.html">Chi siamo</a><a href="/listino.html">Listino e prenotazioni</a><a href="/offerte/">Offerte</a><button class="footer-cookie-button" type="button" data-open-guide>Guida ai trattamenti</button><a href="/contatti.html">Contatti</a></div></div>
       <div><h3>Come trovarci</h3><div class="footer-links"><a href="tel:+${BUSINESS.phone}">${BUSINESS.phoneDisplay}</a><a href="https://maps.google.com/?q=Via+Ferrarecce+189+Caserta" target="_blank" rel="noopener">${BUSINESS.address}</a><a href="${BUSINESS.instagram}" target="_blank" rel="noopener">Instagram</a></div></div>
-      <div><h3>Privacy e cookie</h3><div class="footer-links"><a href="legal.html#privacy">Privacy Policy</a><a href="legal.html#cookie">Cookie Policy</a><button class="footer-cookie-button" type="button" data-cookie-settings>Preferenze cookie</button></div></div>
+      <div><h3>Privacy e cookie</h3><div class="footer-links"><a href="/legal.html#privacy">Privacy Policy</a><a href="/legal.html#cookie">Cookie Policy</a><button class="footer-cookie-button" type="button" data-cookie-settings>Preferenze cookie</button></div></div>
     </div>
     <div class="footer-legal" aria-label="Dati legali dell'impresa"><strong>Francesco De Tito · impresa individuale</strong><span>P. IVA 04366440610 · C.F. DTTFNC69H30F839E · REA CE-333349</span><span>Sede legale: Via Ferrarecce 189, 81100 Caserta (CE)</span><a href="mailto:francesco.detito@legalmail.it">PEC: francesco.detito@legalmail.it</a></div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} Epilfast Beauty Caserta</span><span class="coreone-credit">Creato per <a href="https://coreone.it/" target="_blank" rel="noopener">coreone.it</a></span></div>
@@ -172,7 +174,9 @@ function injectWhatsAppSignature() {
 
   window.addEventListener("scroll", updatePosition, { passive: true });
   window.addEventListener("resize", updatePosition);
-  new MutationObserver(updatePosition).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(updatePosition).observe(document.body, {
+    childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]
+  });
   updatePosition();
 }
 
@@ -214,7 +218,7 @@ function readConsentPreferences() {
 function setupConsentManager() {
   if (!document.querySelector(".consent-banner")) {
     document.body.insertAdjacentHTML("beforeend", `<section class="consent-banner" data-cookie-banner role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
-      <div class="consent-banner__content"><div><p class="eyebrow">Privacy e preferenze</p><h2 id="consent-title">Scegli cosa attivare</h2><p>Usiamo solo la memoria tecnica della tua scelta. Google Maps resta disattivato finché non accetti i contenuti funzionali. Nessun analytics o profilazione.</p><a href="legal.html#cookie">Leggi la Cookie Policy</a></div>
+      <div class="consent-banner__content"><div><p class="eyebrow">Privacy e preferenze</p><h2 id="consent-title">Scegli cosa attivare</h2><p>Usiamo solo la memoria tecnica della tua scelta. Google Maps resta disattivato finché non accetti i contenuti funzionali. Nessun analytics o profilazione.</p><a href="/legal.html#cookie">Leggi la Cookie Policy</a></div>
       <div class="consent-banner__actions"><button class="btn btn--outline" type="button" data-consent-reject>Rifiuta</button><button class="btn btn--outline" type="button" data-consent-manage aria-expanded="false">Gestisci</button><button class="btn" type="button" data-consent-accept>Accetta</button></div>
       <div class="consent-preferences" data-consent-preferences hidden><div class="consent-choice"><span><strong>Necessari</strong><small>Memorizzano la scelta per 180 giorni.</small></span><input type="checkbox" checked disabled aria-label="Strumenti necessari sempre attivi"></div><label class="consent-choice"><span><strong>Funzionali</strong><small>Caricano Google Maps nella pagina Contatti.</small></span><input type="checkbox" data-consent-functional></label><button class="btn" type="button" data-consent-save>Salva preferenze</button></div></div>
     </section>`);
@@ -263,6 +267,26 @@ function setupConsentManager() {
   banner.hidden = Boolean(stored);
 }
 
+function serviceCategory(service) {
+  if (service.category === "Depilazione") {
+    return /\blaser\b|\bmantenimento total body\b/i.test(service.name) ? "Laser" : "Cera";
+  }
+  if (service.name === "Exentia Viso") return "Viso";
+  return service.category;
+}
+
+function categoryLabel(category) {
+  return { Laser: "Epilazione laser", Cera: "Depilazione con cera", "T.Modella": "Tecnologie", Combo: "Pacchetti", Massaggio: "Massaggi" }[category] || category;
+}
+
+function displayPrice(service) {
+  return /(?:^|\s)0[,.]00\s*€/.test(service.price) ? "Prezzo da confermare" : service.price;
+}
+
+function normalizedText(text) {
+  return String(text || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
 function setupPriceList() {
   const grid = document.querySelector("#price-grid");
   if (!grid) return;
@@ -270,22 +294,29 @@ function setupPriceList() {
   const meta = document.querySelector("#results-meta");
   const chips = [...document.querySelectorAll("[data-category]")];
   const requested = new URLSearchParams(location.search).get("categoria");
-  let active = SERVICES.some(item => item.category === requested) ? requested : "Tutti";
-  chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.dataset.category === active)));
+  let active = requested === "Depilazione" || chips.some(chip => chip.dataset.category === requested) ? requested : "Tutti";
+  search.value = (new URLSearchParams(location.search).get("cerca") || "").slice(0, 100);
+  const updateChips = () => chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.dataset.category === active)));
+  updateChips();
 
   function render() {
-    const term = search.value.trim().toLocaleLowerCase("it");
-    const filtered = SERVICES.filter(item => (active === "Tutti" || item.category === active) && (!term || `${item.name} ${item.category} ${item.description || ""}`.toLocaleLowerCase("it").includes(term)));
+    const term = normalizedText(search.value);
+    const filtered = SERVICES.filter(item => {
+      const category = serviceCategory(item);
+      const inCategory = active === "Tutti" || category === active ||
+        (active === "Depilazione" && item.category === active) || (active === "T.Modella" && item.category === active);
+      return inCategory && normalizedText(`${item.name} ${categoryLabel(category)} ${item.description || ""}`).includes(term);
+    });
     meta.textContent = `${filtered.length} trattament${filtered.length === 1 ? "o visibile" : "i visibili"}`;
     grid.innerHTML = filtered.length ? filtered.map(item => `<article class="price-card">
-      <div><div class="price-card__category">${escapeHtml(item.category)}</div><h3>${escapeHtml(item.name)}</h3>${item.duration ? `<p class="price-card__duration">Durata: ${escapeHtml(item.duration)}</p>` : ""}${item.description ? `<p class="price-card__description">${escapeHtml(item.description)}</p>` : ""}</div>
-      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(item.price)}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" href="${BUSINESS.bookingUrl}" aria-label="Apri Bewelly per prenotare ${escapeHtml(item.name)}">Prenota su Bewelly</a></div></div>
+      <div><div class="price-card__category">${escapeHtml(categoryLabel(serviceCategory(item)))}</div><h3>${escapeHtml(item.name)}</h3>${item.duration ? `<p class="price-card__duration">Durata: ${escapeHtml(item.duration)}</p>` : ""}${item.description ? `<p class="price-card__description">${escapeHtml(item.description)}</p>` : ""}</div>
+      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" href="${BUSINESS.bookingUrl}" aria-label="Apri Bewelly per prenotare ${escapeHtml(item.name)}">Prenota su Bewelly</a></div></div>
     </article>`).join("") : `<div class="empty-state"><h3>Nessun trattamento trovato</h3><p>Prova un'altra parola o torna a tutte le categorie.</p></div>`;
   }
   search.addEventListener("input", render);
   chips.forEach(chip => chip.addEventListener("click", () => {
     active = chip.dataset.category;
-    chips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+    updateChips();
     render();
   }));
   grid.addEventListener("click", event => {
@@ -293,17 +324,142 @@ function setupPriceList() {
     if (!whatsappButton) return;
     const service = SERVICES.find(item => item.bewellyId === Number(whatsappButton.dataset.whatsappService));
     if (!service) return;
-    const details = [service.price, service.duration].filter(Boolean).join(" · ");
+    const details = [displayPrice(service), service.duration].filter(Boolean).join(" · ");
     const text = `Ciao Epilfast Beauty, vorrei informazioni sul trattamento “${service.name}” (${details}).`;
     window.open(whatsappUrl(text), "_blank", "noopener");
   });
   render();
 }
 
+function renderLaserCombinations() {
+  const list = document.querySelector("#laser-combinations");
+  if (!list) return;
+  const combinations = SERVICES.filter(item => serviceCategory(item) === "Laser" && item.name.includes("+"));
+  list.innerHTML = combinations.map(item => `<li><a class="offers-price-link" href="${BUSINESS.bookingUrl}" aria-label="Apri BeWelly per prenotare ${escapeHtml(item.name)}">
+    <span>${escapeHtml(item.name.replace(/^Epilazione laser\s*/i, ""))}</span><strong>${escapeHtml(displayPrice(item))}</strong>
+  </a></li>`).join("");
+}
+
+function renderPackages() {
+  document.querySelectorAll("[data-package-category]").forEach(section => {
+    const packages = PACKAGES.filter(item => item.category === section.dataset.packageCategory && item.name !== "Armonia Corporea");
+    section.innerHTML = packages.map(item => `<article class="offers-card">
+      <h3>${escapeHtml(item.name)}</h3>
+      <p>${escapeHtml(item.detail)}</p>
+      <strong class="offers-price">${escapeHtml(item.price)}</strong>
+      <a class="btn btn--outline btn--small" href="https://wa.me/${BUSINESS.phone}" data-promo-inquiry="${escapeHtml(item.name)} (${escapeHtml(item.detail)})" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp: ${escapeHtml(item.name)}, ${escapeHtml(item.price)}">Chiedi su WhatsApp</a>
+    </article>`).join("");
+  });
+}
+
+const guideStopWords = new Set("a ai al che chi ci con costa costano cosa da del della di dimmi dove e fa fare funziona il in la le lo mi nel per posso quanto quante quale quali sedute seduta trattamento trattamenti un una vorrei sapere informazioni info sul sulla dura durata prezzo prezzi pacchetto pacchetti abbonamento abbonamenti offerta offerte promozione promozioni promo avete fate sua richiedere si".split(" "));
+const guideWordForms = new Map([
+  ["pressoterapie", "pressoterapia"],
+  ["radiofrequenze", "radiofrequenza"],
+  ["ceretta", "cera"], ["cerette", "cera"],
+  ["epilazione", "laser"], ["baffetti", "baffetto"]
+]);
+
+function guideWords(text) {
+  return normalizedText(text).split(" ").filter(word => word && !guideStopWords.has(word))
+    .map(word => guideWordForms.get(word) || word);
+}
+
+function guideAnswer(question) {
+  const term = normalizedText(question);
+  const fallback = '<p>Non ho trovato una risposta nel listino. Prova con il nome del servizio o chiedi al centro.</p>';
+  if (/\b(gravidanza|incinta|farmaci|allergia|patologia|diabete|controindicazion\w*|rischi|sintomi|diagnosi)\b/.test(term)) {
+    return "<p>Per capire se un trattamento è adatto alla tua situazione, parla con il centro prima di prenotare.</p>";
+  }
+  if (/\b(differenza|differenze)\b/.test(term) && /\b(laser|cera|ceretta|epilazione|depilazione)\b/.test(term)) {
+    return '<p>Il centro propone due servizi distinti. L’<a href="/listino.html?categoria=Laser">epilazione laser diodo 808</a> usa la tecnologia laser. La <a href="/listino.html?categoria=Cera">depilazione con cera</a> comprende le cerette per le diverse zone.</p>';
+  }
+  if (/\b(natale|natalizie|natalizia)\b/.test(term)) return '<p>Le proposte disponibili si trovano nella pagina <a href="/offerte/">Offerte</a>.</p>';
+  if (/\b(orari|prenotare|prenotazione|prenoto|disponibilita|appuntamento)\b/.test(term)) {
+    return `<p>Consulta gli orari e prenota sul <a href="${BUSINESS.bookingUrl}">portale BeWelly del centro</a>.</p>`;
+  }
+  const words = [...new Set(guideWords(question))];
+  const isPackage = /\b(abbonamenti?|pacchett[oi]|offert[ae]|promo|prepagat\w*|buon[oi]|sedute)\b/.test(term) || /^\d+\b/.test(term);
+  if (!words.length) {
+    return isPackage ? '<p>Trovi prezzi e condizioni nella pagina <a href="/offerte/#percorsi">Offerte e percorsi</a>.</p>' : fallback;
+  }
+  const services = SERVICES.map(item => ({
+    ...item, price: displayPrice(item), detail: item.duration, category: categoryLabel(serviceCategory(item)),
+    href: `/listino.html?cerca=${encodeURIComponent(item.name)}#catalogue-search-title`
+  }));
+  const packages = PACKAGES.map(item => ({ ...item, href: item.category === "Buoni e prepagate" ? "/offerte/#buoni" : "/offerte/#percorsi", isPackage: true }));
+  const featuredOffers = [
+    { name: "Carbossiterapia viso senza aghi", price: "39,90 €", detail: "Una seduta viso di 40 minuti", category: "Viso" },
+    { name: "LPG corpo", price: "99,90 €", detail: "3 sedute", category: "Corpo" },
+    { name: "LPG viso", price: "99,90 €", detail: "3 sedute", category: "Viso" },
+    { name: "Slimsphere", price: "259,99 €", detail: "10 trattamenti da 50 minuti", category: "Corpo" }
+  ].map(item => ({ ...item, href: "/offerte/#viso-corpo", isPackage: true }));
+  const candidates = [...(isPackage ? [] : services), ...packages, ...featuredOffers];
+  const matches = candidates.flatMap(item => {
+    const nameWords = guideWords(item.name);
+    const detailWords = item.isPackage ? (item.detail.match(/^\d+/) || []) : [];
+    const labelWords = guideWords(item.category);
+    const searchable = new Set([...nameWords, ...detailWords, ...labelWords]);
+    if (!words.every(word => searchable.has(word))) return [];
+    const exactName = nameWords.join(" ") === words.join(" ");
+    const score = (exactName ? 100 : 0) + words.filter(word => nameWords.includes(word)).length * 5 - nameWords.length;
+    return [{ item, score }];
+  }).sort((a, b) => b.score - a.score);
+  if (!matches.length) return fallback;
+  const exact = matches.filter(match => match.score >= 100);
+  const exactServices = exact.filter(match => !match.item.isPackage);
+  const list = (exactServices.length ? exactServices : exact.length ? exact : matches).slice(0, 3);
+  return `<ul>${list.map(({ item }) => `<li><a href="${item.href}">${escapeHtml(item.name)}</a> · ${escapeHtml(item.price)}${item.detail ? ` · ${escapeHtml(item.detail)}` : ""}${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}</li>`).join("")}</ul>`;
+}
+
+function setupGuide() {
+  const triggers = document.querySelectorAll("[data-open-guide]");
+  if (!triggers.length) return;
+  const guide = document.createElement("dialog");
+  guide.className = "catalogue-guide";
+  guide.setAttribute("aria-labelledby", "guide-title");
+  guide.innerHTML = `
+    <div class="catalogue-guide__header">
+      <h2 id="guide-title">Guida ai trattamenti</h2>
+      <form method="dialog"><button class="btn btn--outline btn--small" type="submit">Chiudi</button></form>
+    </div>
+    <p>Chiedi un prezzo, una durata o quali sedute comprende un pacchetto. La guida consulta il listino del centro.</p>
+    <form class="catalogue-guide__form">
+      <label for="guide-question">La tua domanda</label>
+      <div>
+        <input id="guide-question" type="search" maxlength="160" placeholder="Es. Quanto costa la ceretta ascelle?" autocomplete="off" required autofocus>
+        <button class="btn btn--small" type="submit">Cerca</button>
+      </div>
+    </form>
+    <div class="catalogue-guide__suggestions" role="group" aria-label="Domande di esempio">
+      <button class="chip" type="button" data-guide-example="Quanto dura la radiofrequenza viso?">Radiofrequenza viso</button>
+      <button class="chip" type="button" data-guide-example="Quanto costa il pacchetto da 8 sedute di pressoterapia?">8 sedute di pressoterapia</button>
+    </div>
+    <div class="catalogue-guide__answer" aria-live="polite"></div>
+    <a class="btn btn--outline btn--small" href="${whatsappUrl(BUSINESS.whatsappIntro)}" target="_blank" rel="noopener">Parla con il centro su WhatsApp</a>`;
+  document.body.append(guide);
+  const form = guide.querySelector(".catalogue-guide__form");
+  const input = guide.querySelector("#guide-question");
+  const answer = guide.querySelector(".catalogue-guide__answer");
+  triggers.forEach(button => button.addEventListener("click", () => guide.showModal()));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (question) answer.innerHTML = guideAnswer(question);
+  });
+  guide.querySelectorAll("[data-guide-example]").forEach(button => button.addEventListener("click", () => {
+    input.value = button.dataset.guideExample;
+    form.requestSubmit();
+  }));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   injectChrome();
   injectWhatsAppSignature();
+  renderPackages();
+  renderLaserCombinations();
   setPromoInquiryLinks();
   setupConsentManager();
   setupPriceList();
+  setupGuide();
 });

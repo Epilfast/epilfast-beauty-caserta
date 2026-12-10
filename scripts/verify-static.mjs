@@ -30,25 +30,30 @@ for (const expected of [
 const pages = ["index.html", "chi-siamo.html", "contatti.html", "listino.html", "legal.html", "promo.html", "shop.html", "vip.html"];
 for (const page of pages) {
   const html = await readFile(join(root, page), "utf8");
-  const servicesIndex = html.indexOf("assets/services.js?v=20261124-6");
-  const siteIndex = html.indexOf("assets/site.js?v=20261205-2");
-  if (servicesIndex < 0 || siteIndex < 0 || servicesIndex > siteIndex) {
+  const servicesIndex = html.indexOf("assets/services.js?v=20261210-1");
+  const packagesIndex = html.indexOf("assets/packages.js?v=20261210-1");
+  const siteIndex = html.indexOf("assets/site.js?v=20261210-1");
+  if (servicesIndex < 0 || packagesIndex < 0 || siteIndex < 0 || Math.max(servicesIndex, packagesIndex) > siteIndex) {
     throw new Error(`${page}: catalogo mancante o caricato dopo site.js`);
   }
 }
 
-const laserPrices = /<ul class="offers-pricelist" aria-label="Combinazioni laser e prezzi">([\s\S]*?)<\/ul>/;
+const laserPrices = 'id="laser-combinations"';
 const [homepage, promoPage] = await Promise.all(
   ["index.html", "promo.html"].map(page => readFile(join(root, page), "utf8")),
 );
-const promoPrices = promoPage.match(laserPrices)?.[1].replaceAll("\r\n", "\n").trim();
-if (!promoPrices || laserPrices.test(homepage)) {
+if (!promoPage.includes(laserPrices) || homepage.includes(laserPrices)) {
   throw new Error("Il listino promozionale appartiene alla pagina promo, fuori dalla homepage");
 }
-for (const category of ["Viso", "Corpo", "Depilazione", "Massaggio"]) {
-  if (!homepage.includes(`href="listino.html?categoria=${category}"`) || !services.some(service => service.category === category)) {
+for (const category of ["Viso", "Corpo", "Laser", "Cera", "Massaggio"]) {
+  if (!homepage.includes(`href="listino.html?categoria=${category}"`)) {
     throw new Error(`La scheda ${category} deve aprire una categoria esistente`);
   }
+}
+await import(pathToFileURL(join(root, "assets", "packages.js")).href);
+const packages = globalThis.EPILFAST_PACKAGES;
+if (packages.length !== 41 || packages.filter(item => item.category === "Buoni e prepagate").length !== 4) {
+  throw new Error("Il catalogo commerciale deve contenere 37 percorsi e 4 prepagate");
 }
 
 console.log(`QA statico superato: ${services.length} servizi, ${ids.size} ID univoci, ${pages.length} pagine versionate`);

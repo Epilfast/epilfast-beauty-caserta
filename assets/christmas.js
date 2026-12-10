@@ -5,7 +5,7 @@
   const CLOSED_CLASS = "epilfast-christmas-banner-closed";
   const BANNER_ID = "seasonal-christmas-banner";
   const SCENE_ID = "seasonal-christmas-scene";
-  const SANTA_ASSET = "assets/santa-epilfast-v1.png";
+  const SANTA_ASSET = "/assets/santa-epilfast-v1.png";
   const SNOWFLAKE_COUNT = 42;
   const START_AT = Date.parse("2026-11-23T00:00:00+01:00");
   const END_AT = Date.parse("2027-01-07T00:00:00+01:00");

@@ -170,3 +170,28 @@
     gap: .55rem;
   }
 }
+.offer-collection {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #faf6ed;
+  margin-top: .75rem;
+}
+.offer-collection summary {
+  padding: .9rem 1rem;
+  color: var(--petrol-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+.offer-collection .offers-grid {
+  padding: 0 .8rem .8rem;
+}
+.offers-laser-media {
+  width: min(100%, 38rem);
+  aspect-ratio: 500 / 308;
+  margin: 0 0 1.3rem;
+  border-radius: var(--radius);
+  background: #eee8dc url("epilazione.png") right 59.4% / 188% auto no-repeat;
+}
+.offers-hero .section-hero__visual--offer img {
+  object-position: center 42%;
+}
