@@ -106,11 +106,22 @@
 }
 .offers-grid--festive .offers-card__image {
   width: 100%;
-  aspect-ratio: 2.45;
+  aspect-ratio: 3 / 2;
   margin-bottom: 1rem;
   border-radius: .65rem;
   object-fit: cover;
-  object-position: center 64%;
+}
+.offers-festive-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(.85rem, 3vw, 1.6rem);
+  margin-top: clamp(1.2rem, 3vw, 2rem);
+}
+.offers-festive-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
 }
 .offers-source { margin-top: 1.15rem; }
 .offers-source a { text-underline-offset: .17em; }
@@ -207,5 +218,5 @@
   background: #eee8dc url("epilazione.png") right 59.4% / 188% auto no-repeat;
 }
 .offers-hero .section-hero__visual--offer img {
-  object-position: center 42%;
+  aspect-ratio: 4 / 3;
 }

@@ -200,7 +200,7 @@ p { margin: 0 0 1rem; }
 .section-hero__visual { overflow: hidden; border-radius: 48% 48% 1.25rem 1.25rem; background: #d7beaa; box-shadow: var(--shadow); }
 .section-hero__visual img { width: 100%; aspect-ratio: 1.28; object-fit: cover; }
 .section-hero__visual--face img { object-position: center 64%; }
-.section-hero__visual--center img { aspect-ratio: 1.08; object-position: center 52%; }
+.section-hero__visual--center img { aspect-ratio: 4 / 3; }
 .section-hero__visual--offer { border-radius: 1.25rem 48% 1.25rem 1.25rem; }
 .section-hero__visual--offer img { object-position: center 60%; }
 .section-hero--compact { padding-bottom: clamp(1.8rem, 4vw, 3.65rem); }
@@ -217,7 +217,7 @@ p { margin: 0 0 1rem; }
 .visit-panel__image img { width: 100%; aspect-ratio: 1.55; object-fit: cover; object-position: center 58%; }
 .center-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(.85rem, 3vw, 2rem); }
 .center-gallery figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-.center-gallery img { width: 100%; aspect-ratio: 1.28; object-fit: cover; object-position: center 55%; }
+.center-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .center-gallery figcaption { padding: .8rem 1rem; color: var(--petrol-dark); font-weight: 750; }
 .section-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .section-action h2 { margin-bottom: .45rem; }
