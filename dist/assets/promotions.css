@@ -100,6 +100,20 @@
 .offers-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.offers-grid.offers-grid--festive {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+.offers-grid--festive .offers-card__image {
+  width: 100%;
+  aspect-ratio: 2.45;
+  margin-bottom: 1rem;
+  border-radius: .65rem;
+  object-fit: cover;
+  object-position: center 64%;
+}
+.offers-source { margin-top: 1.15rem; }
+.offers-source a { text-underline-offset: .17em; }
 .offers-card {
   display: flex;
   flex-direction: column;

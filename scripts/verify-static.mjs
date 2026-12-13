@@ -8,7 +8,7 @@ delete globalThis.EPILFAST_SERVICES;
 await import(`${pathToFileURL(join(root, "assets", "services.js")).href}?qa=${Date.now()}`);
 
 const services = globalThis.EPILFAST_SERVICES;
-if (!Array.isArray(services) || services.length !== 116) {
+if (!Array.isArray(services) || services.length !== 114) {
   throw new Error(`Catalogo inatteso: ${Array.isArray(services) ? services.length : "non caricato"} servizi`);
 }
 
@@ -21,8 +21,8 @@ if (!services.some(service => service.name === "Epilazione laser Total Body")) {
 const bookingScript = await readFile(join(root, "assets", "site.js"), "utf8");
 for (const expected of [
   'bookingUrl: "https://www.bewelly.it/epilfast-beauty-caserta-4290#services-panel"',
-  'href="${BUSINESS.bookingUrl}"',
-  'Prenota su Bewelly',
+  'serviceBookingUrl(item)',
+  'Prenota su BeWelly',
 ]) {
   if (!bookingScript.includes(expected)) throw new Error(`Flusso Bewelly incompleto: manca ${expected}`);
 }
@@ -30,9 +30,9 @@ for (const expected of [
 const pages = ["index.html", "chi-siamo.html", "contatti.html", "listino.html", "legal.html", "promo.html", "shop.html", "vip.html"];
 for (const page of pages) {
   const html = await readFile(join(root, page), "utf8");
-  const servicesIndex = html.indexOf("assets/services.js?v=20261210-1");
-  const packagesIndex = html.indexOf("assets/packages.js?v=20261210-1");
-  const siteIndex = html.indexOf("assets/site.js?v=20261210-1");
+  const servicesIndex = html.indexOf("assets/services.js?v=");
+  const packagesIndex = html.indexOf("assets/packages.js?v=");
+  const siteIndex = html.indexOf("assets/site.js?v=");
   if (servicesIndex < 0 || packagesIndex < 0 || siteIndex < 0 || Math.max(servicesIndex, packagesIndex) > siteIndex) {
     throw new Error(`${page}: catalogo mancante o caricato dopo site.js`);
   }

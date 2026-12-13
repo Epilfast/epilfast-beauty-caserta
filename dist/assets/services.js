@@ -1,5 +1,5 @@
 /* Catalogo pubblico Bewelly Epilfast, sincronizzato da https://www.bewelly.it/4290/.
- * Totale: 116. Generato: 2026-12-10T12:36:45.147Z.
+ * Totale: 114. Generato: 2026-12-13T01:19:26.516Z.
  */
 globalThis.EPILFAST_SERVICES = Object.freeze([
   {
@@ -104,14 +104,6 @@ globalThis.EPILFAST_SERVICES = Object.freeze([
     "price": "da 0,00 €",
     "duration": "15 min",
     "bewellyId": 540842,
-    "description": ""
-  },
-  {
-    "category": "Corpo",
-    "name": "Criolipolisi",
-    "price": "da 149,90 €",
-    "duration": "1 h 15 min",
-    "bewellyId": 541125,
     "description": ""
   },
   {
@@ -896,14 +888,6 @@ globalThis.EPILFAST_SERVICES = Object.freeze([
     "price": "da 49,80 €",
     "duration": "",
     "bewellyId": 798106,
-    "description": ""
-  },
-  {
-    "category": "Combo",
-    "name": "laser topper body",
-    "price": "da 124,70 €",
-    "duration": "",
-    "bewellyId": 786888,
     "description": ""
   },
   {

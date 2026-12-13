@@ -115,8 +115,8 @@ function whatsappUrl(message) {
   return `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(message)}`;
 }
 
-function setPromoInquiryLinks() {
-  document.querySelectorAll("a[data-promo-inquiry]").forEach(link => {
+function setPromoInquiryLinks(container = document) {
+  container.querySelectorAll("a[data-promo-inquiry]").forEach(link => {
     link.href = whatsappUrl(`Ciao Epilfast Beauty, vorrei informazioni sulla promozione ${link.dataset.promoInquiry}.`);
   });
 }
@@ -271,8 +271,18 @@ function serviceCategory(service) {
   if (service.category === "Depilazione") {
     return /\blaser\b|\bmantenimento total body\b/i.test(service.name) ? "Laser" : "Cera";
   }
-  if (service.name === "Exentia Viso") return "Viso";
+  if (/^(?:massaggio\b|bodyslimming.*\b(?:massaggio|massage)\b)/i.test(service.name)) return "Massaggio";
+  if (service.category === "Massaggio") return "Corpo";
+  if (service.category === "T.Modella" || /\bviso\b/i.test(service.name)) return "Viso";
   return service.category;
+}
+
+function isTechnology(service) {
+  return /\b(?:carbossiterapia|criolipolisi|endomassaggio|endosphere|exentia|infrasonic|pressoterapia|radiofrequenza|sculpture|ultrasuoni|vacum)\b/i.test(service.name);
+}
+
+function isLaserCombination(service) {
+  return serviceCategory(service) === "Laser" && service.name.includes("+");
 }
 
 function categoryLabel(category) {
@@ -280,7 +290,13 @@ function categoryLabel(category) {
 }
 
 function displayPrice(service) {
-  return /(?:^|\s)0[,.]00\s*€/.test(service.price) ? "Prezzo da confermare" : service.price;
+  const amount = service.price.trim().replace(/^da\s+/i, "");
+  return /^0[,.]00\s*€$/.test(amount) ? "Chiedi il prezzo" : amount;
+}
+
+function serviceBookingUrl(service) {
+  const text = encodeURIComponent(service.name).replaceAll("-", "%2D");
+  return `${BUSINESS.bookingUrl}:~:text=${text}`;
 }
 
 function normalizedText(text) {
@@ -304,14 +320,26 @@ function setupPriceList() {
     const filtered = SERVICES.filter(item => {
       const category = serviceCategory(item);
       const inCategory = active === "Tutti" || category === active ||
-        (active === "Depilazione" && item.category === active) || (active === "T.Modella" && item.category === active);
+        (active === "Depilazione" && item.category === active) ||
+        (active === "T.Modella" && isTechnology(item)) ||
+        (active === "Combo" && isLaserCombination(item));
       return inCategory && normalizedText(`${item.name} ${categoryLabel(category)} ${item.description || ""}`).includes(term);
     });
-    meta.textContent = `${filtered.length} trattament${filtered.length === 1 ? "o visibile" : "i visibili"}`;
-    grid.innerHTML = filtered.length ? filtered.map(item => `<article class="price-card">
+    const packages = active === "Combo" ? PACKAGES.filter(item =>
+      item.category !== "Buoni e prepagate" && normalizedText(`${item.name} ${item.detail}`).includes(term)) : [];
+    meta.textContent = active === "Combo"
+      ? `${filtered.length} combinazioni su BeWelly · ${packages.length} percorsi e abbonamenti`
+      : `${filtered.length} trattament${filtered.length === 1 ? "o visibile" : "i visibili"}`;
+    const servicesMarkup = filtered.map(item => `<article class="price-card">
       <div><div class="price-card__category">${escapeHtml(categoryLabel(serviceCategory(item)))}</div><h3>${escapeHtml(item.name)}</h3>${item.duration ? `<p class="price-card__duration">Durata: ${escapeHtml(item.duration)}</p>` : ""}${item.description ? `<p class="price-card__description">${escapeHtml(item.description)}</p>` : ""}</div>
-      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" href="${BUSINESS.bookingUrl}" aria-label="Apri Bewelly per prenotare ${escapeHtml(item.name)}">Prenota su Bewelly</a></div></div>
-    </article>`).join("") : `<div class="empty-state"><h3>Nessun trattamento trovato</h3><p>Prova un'altra parola o torna a tutte le categorie.</p></div>`;
+      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" href="${escapeHtml(serviceBookingUrl(item))}" aria-label="Apri BeWelly per prenotare ${escapeHtml(item.name)}" aria-describedby="booking-category-${item.bewellyId}">Prenota su BeWelly</a></div><p class="price-card__booking-category" id="booking-category-${item.bewellyId}">Su BeWelly · ${escapeHtml(item.category)}</p></div>
+    </article>`).join("");
+    const packagesMarkup = packages.length
+      ? `<h3 class="price-grid__heading">Abbonamenti e percorsi</h3>${packages.map(packageCard).join("")}`
+      : "";
+    grid.innerHTML = servicesMarkup + packagesMarkup ||
+      `<div class="empty-state"><h3>Nessun trattamento trovato</h3><p>Prova un'altra parola o torna a tutte le categorie.</p></div>`;
+    setPromoInquiryLinks(grid);
   }
   search.addEventListener("input", render);
   chips.forEach(chip => chip.addEventListener("click", () => {
@@ -334,21 +362,26 @@ function setupPriceList() {
 function renderLaserCombinations() {
   const list = document.querySelector("#laser-combinations");
   if (!list) return;
-  const combinations = SERVICES.filter(item => serviceCategory(item) === "Laser" && item.name.includes("+"));
-  list.innerHTML = combinations.map(item => `<li><a class="offers-price-link" href="${BUSINESS.bookingUrl}" aria-label="Apri BeWelly per prenotare ${escapeHtml(item.name)}">
+  const combinations = SERVICES.filter(isLaserCombination);
+  list.innerHTML = combinations.map(item => `<li><a class="offers-price-link" href="${escapeHtml(serviceBookingUrl(item))}" aria-label="Apri BeWelly per prenotare ${escapeHtml(item.name)}">
     <span>${escapeHtml(item.name.replace(/^Epilazione laser\s*/i, ""))}</span><strong>${escapeHtml(displayPrice(item))}</strong>
   </a></li>`).join("");
+}
+
+function packageCard(item) {
+  const inquiry = [item.name, item.detail, item.price].filter(Boolean).join(" · ");
+  return `<article class="offers-card">
+      <h3>${escapeHtml(item.name)}</h3>
+      ${item.detail ? `<p>${escapeHtml(item.detail)}</p>` : ""}
+      <strong class="offers-price">${escapeHtml(item.price)}</strong>
+      <a class="btn btn--outline btn--small" href="https://wa.me/${BUSINESS.phone}" data-promo-inquiry="${escapeHtml(inquiry)}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp: ${escapeHtml(item.name)}, ${escapeHtml(item.price)}">Chiedi su WhatsApp</a>
+    </article>`;
 }
 
 function renderPackages() {
   document.querySelectorAll("[data-package-category]").forEach(section => {
     const packages = PACKAGES.filter(item => item.category === section.dataset.packageCategory && item.name !== "Armonia Corporea");
-    section.innerHTML = packages.map(item => `<article class="offers-card">
-      <h3>${escapeHtml(item.name)}</h3>
-      <p>${escapeHtml(item.detail)}</p>
-      <strong class="offers-price">${escapeHtml(item.price)}</strong>
-      <a class="btn btn--outline btn--small" href="https://wa.me/${BUSINESS.phone}" data-promo-inquiry="${escapeHtml(item.name)} (${escapeHtml(item.detail)})" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp: ${escapeHtml(item.name)}, ${escapeHtml(item.price)}">Chiedi su WhatsApp</a>
-    </article>`).join("");
+    section.innerHTML = packages.map(packageCard).join("");
   });
 }
 

@@ -1,6 +1,6 @@
 // Catalogo commerciale Epilfast Beauty fornito dal centro, 8 dicembre 2026.
 globalThis.EPILFAST_PACKAGES = [
-  ["Exentia viso, carbossiterapia e crema","169,90 €","5 sedute","Viso"],
+  ["Exentia viso, carbossiterapia e crema","169,90 €","5 sedute, di cui 3 di Exentia viso e 2 di carbossiterapia senza aghi, con crema viso inclusa","Viso"],
   ["Exentia viso + carbossiterapia","149,90 €","5 sedute","Viso"],
   ["Endosphere corpo","259,90 €","10 sedute","Corpo"],
   ["Armonia Corporea","349,90 €","5 trattamenti e crema di mantenimento in omaggio","Corpo"],
@@ -33,7 +33,7 @@ globalThis.EPILFAST_PACKAGES = [
   ["Bodyslimming","350,00 €","10 sedute","Corpo"],
   ["Pressoterapia","49,90 €","8 sedute","Corpo"],
   ["Radiofrequenza viso","99,90 €","5 sedute","Viso"],
-  ["Exentia viso","220,00 €","Numero di sedute da confermare con il centro","Viso"],
+  ["Exentia viso","220,00 €","","Viso"],
   ["Exentia corpo","250,00 €","5 sedute","Corpo"],
   ["Exentia corpo","350,00 €","10 sedute","Corpo"],
   ["Pressoterapia","34,90 €","5 sedute","Corpo"],
