@@ -217,7 +217,7 @@ p { margin: 0 0 1rem; }
 .visit-panel__image img { width: 100%; aspect-ratio: 1.55; object-fit: cover; object-position: center 58%; }
 .center-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(.85rem, 3vw, 2rem); }
 .center-gallery figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-.center-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.center-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .center-gallery figcaption { padding: .8rem 1rem; color: var(--petrol-dark); font-weight: 750; }
 .section-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .section-action h2 { margin-bottom: .45rem; }
