@@ -51,18 +51,9 @@
   background: #f7f0e2;
   box-shadow: 0 .65rem 2rem #4c483011;
 }
-.offers-feature__visual {
-  position: relative;
-  aspect-ratio: 1634 / 650;
-  overflow: hidden;
-}
 .offers-feature__visual img {
-  position: absolute;
-  top: 0;
-  left: -6.8%;
-  width: 113.6%;
-  max-width: none;
-  transform: translateY(-32.9%);
+  width: 100%;
+  height: auto;
 }
 .offers-feature__body {
   padding: clamp(1.25rem, 3.1vw, 2.5rem);
@@ -212,10 +203,9 @@
 }
 .offers-laser-media {
   width: min(100%, 38rem);
-  aspect-ratio: 500 / 308;
+  height: auto;
   margin: 0 0 1.3rem;
   border-radius: var(--radius);
-  background: #eee8dc url("epilazione.png") right 59.4% / 188% auto no-repeat;
 }
 .offers-hero .section-hero__visual--offer img {
   aspect-ratio: 4 / 3;
