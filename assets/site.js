@@ -316,6 +316,35 @@ function serviceBookingUrl(service) {
   return `${BUSINESS.bookingUrl}:~:text=${text}`;
 }
 
+function serviceBookingLinkAttributes(service) {
+  const name = escapeHtml(service.name);
+  return `href="${escapeHtml(serviceBookingUrl(service))}" data-bewelly-treatment="${name}" aria-label="Copia e apri BeWelly per ${name}"`;
+}
+
+function setupBewellyHandoff() {
+  if (!document.querySelector("#price-grid, #laser-combinations")) return;
+  document.addEventListener("click", async event => {
+    const link = event.target.closest("a[data-bewelly-treatment]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    const treatment = link.dataset.bewellyTreatment;
+    try {
+      await navigator.clipboard.writeText(treatment);
+    } catch {
+      const notice = link.closest("article, li").querySelector("[data-booking-copy-status]");
+      const label = link.querySelector("[data-booking-label]");
+      if (label) label.textContent = "Apri BeWelly";
+      link.setAttribute("aria-label", `Apri BeWelly per ${treatment}`);
+      link.removeAttribute("data-bewelly-treatment");
+      notice.hidden = false;
+      notice.textContent = `Copia manualmente “${treatment}”, poi apri BeWelly.`;
+      return;
+    }
+    location.assign(link.href);
+  });
+}
+
 function normalizedText(text) {
   return String(text || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -349,7 +378,7 @@ function setupPriceList() {
       : `${filtered.length} trattament${filtered.length === 1 ? "o visibile" : "i visibili"}`;
     const servicesMarkup = filtered.map(item => `<article class="price-card">
       <div><div class="price-card__category">${escapeHtml(categoryLabel(serviceCategory(item)))}</div><h3>${escapeHtml(item.name)}</h3>${item.duration ? `<p class="price-card__duration">Durata: ${escapeHtml(item.duration)}</p>` : ""}${item.description ? `<p class="price-card__description">${escapeHtml(item.description)}</p>` : ""}</div>
-      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" href="${escapeHtml(serviceBookingUrl(item))}" aria-label="Apri BeWelly per prenotare ${escapeHtml(item.name)}" aria-describedby="booking-category-${item.bewellyId}">Prenota su BeWelly</a></div><p class="price-card__booking-category" id="booking-category-${item.bewellyId}">Su BeWelly · ${escapeHtml(item.category)}</p></div>
+      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" ${serviceBookingLinkAttributes(item)} aria-describedby="bewelly-search-hint booking-category-${item.bewellyId}"><span data-booking-label>Copia e apri BeWelly</span></a></div><p class="price-card__booking-category" id="booking-category-${item.bewellyId}">Su BeWelly · ${escapeHtml(item.category)}</p><p class="booking-copy-status" role="status" data-booking-copy-status hidden></p></div>
     </article>`).join("");
     const packagesMarkup = packages.length
       ? `<h3 class="price-grid__heading">Abbonamenti e percorsi</h3>${packages.map(packageCard).join("")}`
@@ -380,9 +409,9 @@ function renderLaserCombinations() {
   const list = document.querySelector("#laser-combinations");
   if (!list) return;
   const combinations = SERVICES.filter(isLaserCombination);
-  list.innerHTML = combinations.map(item => `<li><a class="offers-price-link" href="${escapeHtml(serviceBookingUrl(item))}" aria-label="Apri BeWelly per prenotare ${escapeHtml(item.name)}">
+  list.innerHTML = combinations.map(item => `<li><a class="offers-price-link" ${serviceBookingLinkAttributes(item)} aria-describedby="bewelly-laser-hint">
     <span>${escapeHtml(item.name.replace(/^Epilazione laser\s*/i, ""))}</span><strong>${escapeHtml(displayPrice(item))}</strong>
-  </a></li>`).join("");
+  </a><p class="booking-copy-status" role="status" data-booking-copy-status hidden></p></li>`).join("");
 }
 
 function packageCard(item) {
@@ -508,6 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
   injectWhatsAppSignature();
   renderPackages();
   renderLaserCombinations();
+  setupBewellyHandoff();
   setPromoInquiryLinks();
   setupOfferPosters();
   setupConsentManager();

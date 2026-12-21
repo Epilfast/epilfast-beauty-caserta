@@ -271,6 +271,7 @@ p { margin: 0 0 1rem; }
 .price-card__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .price-card__actions .btn { flex: 1 1 8rem; min-height: 44px; text-align: center; }
 .price-card__booking-category { margin: 0; color: var(--muted); font-size: .79rem; }
+.booking-copy-status { margin: .45rem 0 0; color: var(--petrol-dark); font-size: .82rem; }
 .empty-state { grid-column: 1 / -1; padding: 3rem; border: 1px dashed var(--sage); border-radius: 1rem; text-align: center; color: var(--muted); }
 
 .promo-grid, .team-grid, .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }

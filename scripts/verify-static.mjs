@@ -21,8 +21,9 @@ if (!services.some(service => service.name === "Epilazione laser Total Body")) {
 const bookingScript = await readFile(join(root, "assets", "site.js"), "utf8");
 for (const expected of [
   'bookingUrl: "https://www.bewelly.it/epilfast-beauty-caserta-4290#services-panel"',
-  'serviceBookingUrl(item)',
-  'Prenota su BeWelly',
+  'serviceBookingLinkAttributes(item)',
+  'navigator.clipboard.writeText(treatment)',
+  'Copia e apri BeWelly',
 ]) {
   if (!bookingScript.includes(expected)) throw new Error(`Flusso Bewelly incompleto: manca ${expected}`);
 }
