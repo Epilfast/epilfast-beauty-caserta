@@ -121,6 +121,23 @@ function setPromoInquiryLinks(container = document) {
   });
 }
 
+function setupOfferPosters() {
+  const dialog = document.querySelector(".offer-poster-dialog");
+  if (!dialog?.showModal) return;
+  const title = dialog.querySelector("h2");
+  const image = dialog.querySelector("img");
+  document.querySelectorAll("a[data-offer-poster]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      title.textContent = link.dataset.offerPoster;
+      image.alt = link.querySelector("img").alt;
+      image.src = link.href;
+      dialog.showModal();
+    });
+  });
+}
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
@@ -492,6 +509,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPackages();
   renderLaserCombinations();
   setPromoInquiryLinks();
+  setupOfferPosters();
   setupConsentManager();
   setupPriceList();
   setupGuide();

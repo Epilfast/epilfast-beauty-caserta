@@ -42,14 +42,39 @@
 }
 .offers-feature {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
-  overflow: hidden;
   margin-bottom: 1.45rem;
   border: 1px solid #dfd2bd;
   border-radius: var(--radius);
   background: #f7f0e2;
   box-shadow: 0 .65rem 2rem #4c483011;
+}
+.offers-feature__visual {
+  margin: clamp(.85rem, 2.4vw, 1.75rem);
+}
+.offers-feature__visual,
+.offers-card__poster {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--paper);
+  color: var(--petrol-dark);
+  text-decoration: none;
+}
+.offers-feature__visual span,
+.offers-card__poster span {
+  display: block;
+  padding: .5rem .65rem;
+  font-size: .79rem;
+  font-weight: 750;
+  text-align: center;
+}
+.offers-feature__visual:hover span,
+.offers-card__poster:hover span {
+  text-decoration: underline;
+  text-underline-offset: .15em;
 }
 .offers-feature__visual img {
   width: 100%;
@@ -92,14 +117,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .offers-grid.offers-grid--festive {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  align-items: start;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 .offers-card__poster {
   width: min(100%, 11rem);
   justify-self: end;
-  border-radius: .65rem;
-  overflow: hidden;
 }
 .offers-card__poster img {
   display: block;
@@ -107,11 +129,16 @@
   height: auto;
 }
 .offers-festive-media {
-  margin-top: clamp(1.2rem, 3vw, 2rem);
+  margin-top: clamp(1.4rem, 4vw, 2.9rem);
+  padding: clamp(1rem, 3.2vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(130deg, var(--paper), #efe8d8);
 }
+.offers-festive-media h3 { font-size: clamp(1.55rem, 3.5vw, 2.45rem); }
 .offers-festive-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.85rem, 3vw, 1.6rem);
 }
 .offers-festive-gallery img {
@@ -122,6 +149,44 @@
 }
 .offers-source { margin-top: 1.15rem; }
 .offers-source a { text-underline-offset: .17em; }
+.seasonal-feature {
+  display: grid;
+  grid-template-areas: "heading film" "prices film";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: .85rem clamp(1.15rem, 3.5vw, 3rem);
+  margin-bottom: 1.5rem;
+  padding: clamp(1.05rem, 3.8vw, 3.2rem);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 85% 15%, #41665c, var(--petrol-dark) 73%);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+}
+.seasonal-feature__heading { grid-area: heading; align-self: end; }
+.seasonal-feature__body { grid-area: prices; }
+.seasonal-feature h2 { margin-bottom: .85rem; color: var(--paper); }
+.seasonal-feature__discount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  margin: 0;
+  color: #fae3b2;
+  font-weight: 700;
+}
+.seasonal-feature__discount strong { font-family: Georgia, serif; font-size: clamp(2.15rem, 5vw, 3.75rem); line-height: 1; }
+.seasonal-prices { margin: 0 0 1.3rem; }
+.seasonal-prices > div { display: flex; justify-content: space-between; gap: .55rem; padding: .55rem 0; border-top: 1px solid #fffdf84d; }
+.seasonal-prices dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seasonal-feature__film { grid-area: film; align-self: center; margin: 0; min-width: 0; padding: .55rem; border: 1px solid #f4d49273; border-radius: 1.1rem; background: #193b34; }
+.seasonal-feature__film video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: .7rem; background: #142a24; }
+.seasonal-feature__film figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; padding: .75rem .45rem .25rem; font-size: .88rem; font-weight: 750; }
+.seasonal-feature__film figcaption span { color: #fae3b2; font-weight: 550; white-space: nowrap; }
+.offer-poster-dialog { width: min(94vw, 46rem); max-height: 94dvh; padding: clamp(.65rem, 2vw, 1.15rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); }
+.offer-poster-dialog::backdrop { background: #142d27c9; }
+.offer-poster-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .65rem; }
+.offer-poster-dialog__header h2 { margin: 0; font-size: clamp(1.1rem, 3.8vw, 1.55rem); }
+.offer-poster-dialog img { max-height: min(76dvh, 58rem); width: auto; margin: 0 auto; border-radius: .45rem; }
 .offers-card {
   display: flex;
   flex-direction: column;
@@ -188,9 +253,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 760px) {
+  .seasonal-feature { grid-template-areas: "heading" "film" "prices"; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+}
 @media (max-width: 650px) {
   .offers-feature,
   .offers-grid,
+  .offers-grid.offers-grid--festive,
   .offers-pricelist {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -203,6 +272,11 @@
   .offers-pricelist {
     gap: .55rem;
   }
+}
+@media (max-width: 420px) {
+  .offers-festive-gallery { grid-template-columns: minmax(0, 1fr); }
+  .offers-card--poster { grid-template-columns: minmax(0, 1fr); }
+  .offers-card__poster { justify-self: start; }
 }
 .offer-collection {
   border: 1px solid var(--line);
