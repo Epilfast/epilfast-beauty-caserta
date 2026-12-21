@@ -219,6 +219,13 @@ p { margin: 0 0 1rem; }
 .center-gallery figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .center-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .center-gallery figcaption { padding: .8rem 1rem; color: var(--petrol-dark); font-weight: 750; }
+.media-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); align-items: center; gap: clamp(.85rem, 3vw, 2rem); }
+.short-video { width: min(100%, 15rem); margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.short-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--petrol-dark); }
+.short-video figcaption { padding: .8rem 1rem; color: var(--petrol-dark); font-weight: 750; }
+@media (max-width: 44rem) {
+  .media-row { grid-template-columns: 1fr; }
+}
 .section-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .section-action h2 { margin-bottom: .45rem; }
 .section-action p { margin: 0; }

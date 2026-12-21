@@ -95,18 +95,24 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   align-items: start;
 }
-.offers-grid--festive .offers-card__image {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  margin-bottom: 1rem;
+.offers-card__poster {
+  width: min(100%, 11rem);
+  justify-self: end;
   border-radius: .65rem;
-  object-fit: cover;
+  overflow: hidden;
+}
+.offers-card__poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.offers-festive-media {
+  margin-top: clamp(1.2rem, 3vw, 2rem);
 }
 .offers-festive-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: clamp(.85rem, 3vw, 1.6rem);
-  margin-top: clamp(1.2rem, 3vw, 2rem);
 }
 .offers-festive-gallery img {
   width: 100%;
@@ -129,6 +135,15 @@
 }
 .offers-card p {
   flex: 1;
+}
+.offers-card--poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(37%, 11rem);
+  gap: .9rem;
+  align-items: center;
+}
+#viso-corpo .offers-card--poster {
+  grid-column: span 2;
 }
 .offers-pricelist {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -181,6 +196,9 @@
   }
   .offers-feature--laser .offers-feature__body + .offers-feature__body {
     padding-top: 0;
+  }
+  #viso-corpo .offers-card--poster {
+    grid-column: auto;
   }
   .offers-pricelist {
     gap: .55rem;
