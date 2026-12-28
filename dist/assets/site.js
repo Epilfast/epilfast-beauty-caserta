@@ -318,7 +318,7 @@ function serviceBookingUrl(service) {
 
 function serviceBookingLinkAttributes(service) {
   const name = escapeHtml(service.name);
-  return `href="${escapeHtml(serviceBookingUrl(service))}" data-bewelly-treatment="${name}" aria-label="Copia e apri BeWelly per ${name}"`;
+  return `href="${escapeHtml(serviceBookingUrl(service))}" data-bewelly-treatment="${name}" aria-label="Prenota ${name}"`;
 }
 
 function setupBewellyHandoff() {
@@ -334,11 +334,11 @@ function setupBewellyHandoff() {
     } catch {
       const notice = link.closest("article, li").querySelector("[data-booking-copy-status]");
       const label = link.querySelector("[data-booking-label]");
-      if (label) label.textContent = "Apri BeWelly";
-      link.setAttribute("aria-label", `Apri BeWelly per ${treatment}`);
+      if (label) label.textContent = "Apri prenotazione";
+      link.setAttribute("aria-label", `Apri la prenotazione per ${treatment}`);
       link.removeAttribute("data-bewelly-treatment");
       notice.hidden = false;
-      notice.textContent = `Copia manualmente “${treatment}”, poi apri BeWelly.`;
+      notice.textContent = `Copia il nome “${treatment}”, poi apri il portale di prenotazione.`;
       return;
     }
     location.assign(link.href);
@@ -374,11 +374,11 @@ function setupPriceList() {
     const packages = active === "Combo" ? PACKAGES.filter(item =>
       item.category !== "Buoni e prepagate" && normalizedText(`${item.name} ${item.detail}`).includes(term)) : [];
     meta.textContent = active === "Combo"
-      ? `${filtered.length} combinazioni su BeWelly · ${packages.length} percorsi e abbonamenti`
+      ? `${filtered.length} combinazioni · ${packages.length} percorsi e abbonamenti`
       : `${filtered.length} trattament${filtered.length === 1 ? "o visibile" : "i visibili"}`;
     const servicesMarkup = filtered.map(item => `<article class="price-card">
       <div><div class="price-card__category">${escapeHtml(categoryLabel(serviceCategory(item)))}</div><h3>${escapeHtml(item.name)}</h3>${item.duration ? `<p class="price-card__duration">Durata: ${escapeHtml(item.duration)}</p>` : ""}${item.description ? `<p class="price-card__description">${escapeHtml(item.description)}</p>` : ""}</div>
-      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" ${serviceBookingLinkAttributes(item)} aria-describedby="bewelly-search-hint booking-category-${item.bewellyId}"><span data-booking-label>Copia e apri BeWelly</span></a></div><p class="price-card__booking-category" id="booking-category-${item.bewellyId}">Su BeWelly · ${escapeHtml(item.category)}</p><p class="booking-copy-status" role="status" data-booking-copy-status hidden></p></div>
+      <div class="price-card__bottom"><span class="price-card__price">${escapeHtml(displayPrice(item))}</span><div class="price-card__actions"><button class="btn btn--outline btn--small" type="button" data-whatsapp-service="${item.bewellyId}" aria-label="Chiedi informazioni su ${escapeHtml(item.name)} via WhatsApp">WhatsApp</button><a class="btn btn--small" ${serviceBookingLinkAttributes(item)} aria-describedby="bewelly-search-hint booking-category-${item.bewellyId}"><span data-booking-label>Prenota</span></a></div><p class="price-card__booking-category" id="booking-category-${item.bewellyId}">Nel portale · ${escapeHtml(item.category)}</p><p class="booking-copy-status" role="status" data-booking-copy-status hidden></p></div>
     </article>`).join("");
     const packagesMarkup = packages.length
       ? `<h3 class="price-grid__heading">Abbonamenti e percorsi</h3>${packages.map(packageCard).join("")}`
@@ -455,7 +455,7 @@ function guideAnswer(question) {
   }
   if (/\b(natale|natalizie|natalizia)\b/.test(term)) return '<p>Le proposte disponibili si trovano nella pagina <a href="/offerte/">Offerte</a>.</p>';
   if (/\b(orari|prenotare|prenotazione|prenoto|disponibilita|appuntamento)\b/.test(term)) {
-    return `<p>Consulta gli orari e prenota sul <a href="${BUSINESS.bookingUrl}">portale BeWelly del centro</a>.</p>`;
+    return `<p>Consulta gli orari e prenota sul <a href="${BUSINESS.bookingUrl}">portale di prenotazione</a>.</p>`;
   }
   const words = [...new Set(guideWords(question))];
   const isPackage = /\b(abbonamenti?|pacchett[oi]|offert[ae]|promo|prepagat\w*|buon[oi]|sedute)\b/.test(term) || /^\d+\b/.test(term);
