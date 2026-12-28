@@ -23,7 +23,7 @@ for (const expected of [
   'bookingUrl: "https://www.bewelly.it/epilfast-beauty-caserta-4290#services-panel"',
   'serviceBookingLinkAttributes(item)',
   'navigator.clipboard.writeText(treatment)',
-  'Copia e apri BeWelly',
+  '<span data-booking-label>Prenota</span>',
 ]) {
   if (!bookingScript.includes(expected)) throw new Error(`Flusso Bewelly incompleto: manca ${expected}`);
 }
